@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Redes Sociales 90% - Estilo Nocturno modo 90%</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      color: #1201ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: background-image 2s ease-in-out;
+    }
+
+    .stars {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    h1, h2 {
+      z-index: 2;
+      text-shadow: 0 0 5px #000;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 2;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      border: 2px solid #00f6ff;
+      border-radius: 10px;
+      padding: 12px 24px;
+      background: transparent;
+      color: #00f6ff;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 0 5px #00f6ff;
+      position: relative;
+    }
+
+    .btn:hover {
+      background: rgba(0, 246, 255, 0.2);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #00f6ff, 0 0 40px #00f6ff;
+    }
+
+    .btn:active {
+      animation: pulse 0.3s ease;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 5px #00f6ff; }
+      50% { transform: scale(1.1); box-shadow: 0 0 20px #00f6ff; }
+      100% { transform: scale(1); box-shadow: 0 0 5px #00f6ff; }
+    }
+
+    .btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      margin-right: 8px;
+    }
+
+    /* Galería interactiva */
+    .image-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      z-index: 2;
+      padding-bottom: 2rem;
+    }
+
+    .image-gallery img {
+      width: 200px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 246, 255, 0.6);
+      transition: transform 0.1s ease, filter 0.1s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Estrellas animadas -->
+  <div class="stars" id="stars"></div>
+
+  <h1><b>このクソの中で最高</b></h1>
+  <h2>✟ God with me, who with you? ⚠︎</h2>
+
+  <div class="social-buttons">
+    <a href="https://www.tiktok.com/@90porciento" class="btn" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M9 3v12.5a3.5 3.5 0 1 0 3.5-3.5h2.5V3h-6z"/></svg>
+      TikTok
+    </a>
+    <a href="https://www.instagram.com/angel_zaa4" class="btn" target="_blank">
+      <svg viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="5" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+        <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/>
+      </svg>
+      Instagram
+    </a>
+    <a href="https://discord.gg/aexQ2XNxVM" class="btn" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M20 4.5a16 16 0 0 0-4.5-1.5l-.5 2a13 13 0 0 1 3 1.5c-1-.5-2.5-1.2-4-1.2-5 0-6 3-6 3-2 2-1 5-1 5a13 13 0 0 1-2-1v2a16 16 0 0 0 6 2c6 0 8-5 8-5a14 14 0 0 0 .5-6z"/></svg>
+      Discord
+    </a>
+  </div>
+
+  <!-- Música -->
+  <audio id="audio" src="music.mp3" preload="auto"></audio>
+
+  <script>
+    // Estrellas animadas
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 100; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.animationDuration = `${1 + Math.random() * 2}s`;
+      starsContainer.appendChild(star);
+    }
+
+    // Fondo dinámico
+    const images = ['noche_estrellada.jpg', 'capilla_sixtina.jpg', 'el_grito.jpg'];
+    let currentImage = 0;
+    function changeBackground() {
+      document.body.style.backgroundImage = `url('${images[currentImage]}')`;
+      currentImage = (currentImage + 1) % images.length;
+    }
+    setInterval(changeBackground, 100);
+    changeBackground();
+
+    // Audio y análisis de frecuencia
+    const audio = document.getElementById('audio');
+    audio.volume = 0.7;
+    let played = false;
+
+    // Elementos imagenes
+    const imgs = document.querySelectorAll('.image-gallery img');
+
+    let audioContext, analyser, source, dataArray;
+
+    function setupAudio() {
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = audioContext.createAnalyser();
+      source = audioContext.createMediaElementSource(audio);
+      source.connect(analyser);
+      analyser.connect(audioContext.destination);
+      analyser.fftSize = 256;
+
+      const bufferLength = analyser.frequencyBinCount;
+      dataArray = new Uint8Array(bufferLength);
+
+      animate();
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      analyser.getByteFrequencyData(dataArray);
+
+      // Calcula volumen promedio para animar las imágenes
+      let sum = 0;
+      for(let i = 0; i < dataArray.length; i++) {
+        sum += dataArray[i];
+      }
+      const avg = sum / dataArray.length;
+
+      // Animar imágenes: escala y brillo según volumen promedio
+      imgs.forEach(img => {
+        const scale = 1 + avg / 200; // entre 1 y ~1.5
+        const brightness = 1 + avg / 300; // entre 1 y ~1.8
+        img.style.transform = `scale(${scale})`;
+        img.style.filter = `brightness(${brightness})`;
+      });
+
+      // Opcional: animar fondo con zoom y blur sutil al ritmo
+      const bgScale = 1 + avg / 1000;
+      const bgBlur = avg / 150;
+      document.body.style.transform = `scale(${bgScale})`;
+      document.body.style.filter = `blur(${bgBlur}px)`;
+    }
+
+    function playMusic() {
+      if (!played) {
+        // Necesario para desbloquear audio en algunos navegadores
+        if (!audioContext) setupAudio();
+        audio.play().catch(e => console.log('Audio bloqueado:', e));
+        played = true;
+      }
+    }
+
+    window.addEventListener('click', playMusic);
+    document.addEventListener('touchstart', playMusic);
+  </script>
+</body>
+</html>
